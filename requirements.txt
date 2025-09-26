@@ -1,0 +1,5 @@
+Flask
+Flask-RESTX
+Flask-SQLAlchemy
+mysql-connector-python
+Faker

@@ -1,0 +1,29 @@
+version: "3.8"
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql-patients-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: patientsdb
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  flask-app:
+    build: .
+    container_name: flask-patients-service
+    environment:
+      MYSQL_HOST: db
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DB: patientsdb
+      SEED_SIZE: 20000
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+
+volumes:
+  mysql_data:
